@@ -1,4 +1,4 @@
-const { ChatModel, userModel } = require("../models/model_Index");
+const { ChatModel, userModel } = require("../models");
 const { ApiError, Response } = require("../../src/utils/handler");
 const statusCode = require("http-status").default;
 

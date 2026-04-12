@@ -5,7 +5,7 @@ const {
   OTPModel,
   DeviceModel,
   SessionModel,
-} = require("../../models/model_Index");
+} = require("../../models");
 
 const { ApiError } = require("../../utils/handler");
 const sendEmail = require("../../utils/email");

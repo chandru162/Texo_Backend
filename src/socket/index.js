@@ -3,7 +3,7 @@ const {
   userModel,
   DeviceModel,
   SessionModel,
-} = require("../models/model_Index");
+} = require("../models");
 
 module.exports = function (io) {
   /* -------------------------------------------------

@@ -7,54 +7,27 @@ const chatSchema = new mongoose.Schema(
       default: false,
     },
 
-    chatName: {
-      type: String,
-      trim: true,
-    },
-
-    // ✅ Optional group profile image
-    chatImage: {
-      type: String,
-      default: "",
-    },
-
-    // ✅ Users in the chat (1-to-1 or group)
     users: [
       {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "user", // must match your userModel export name
+        ref: "users",
+        required: true,
       },
     ],
 
-    // ✅ Group admin (null for personal chat)
-    groupAdmin: {
+    groupId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "user",
+      ref: "groups",
       default: null,
     },
 
-    // ✅ Store last message reference
     lastMessage: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "message",
-    },
-
-    // ✅ Optional: typing or presence fields (for UI updates)
-    typingUsers: [
-      {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "user",
-      },
-    ],
-
-    // ✅ Group description (optional)
-    description: {
-      type: String,
-      trim: true,
-      default: "",
+      default: null,
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 module.exports = mongoose.model("chat", chatSchema);

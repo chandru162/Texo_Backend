@@ -1,49 +1,69 @@
-// src/models/message.model.js
 const mongoose = require("mongoose");
 
 const messageSchema = new mongoose.Schema(
   {
     chat: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Chat",
+      ref: "chat",
       required: true,
+      index: true,
     },
+
     sender: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
+      ref: "users",
       required: true,
+      index: true,
     },
+
     content: {
       type: String,
       trim: true,
-    },
-    media: {
-      type: String, // file path if uploaded
       default: null,
     },
+
+    media: {
+      type: String,
+      default: null,
+    },
+
     messageType: {
       type: String,
-      enum: ["text", "image", "video"],
+      enum: ["text", "image", "audio", "video", "file"],
       default: "text",
     },
+
     isDeleted: {
       type: Boolean,
       default: false,
     },
+
     deletedFor: [
       {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
+        ref: "users",
       },
     ],
+
+    deliveryBy: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "users",
+      },
+    ],
+
     seenBy: [
       {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
+        ref: "users",
       },
     ],
   },
-  { timestamps: true }
+  {
+    timestamps: true, 
+  }
 );
+
+messageSchema.index({ chat: 1, createdAt: -1 });
 
 module.exports = mongoose.model("message", messageSchema);

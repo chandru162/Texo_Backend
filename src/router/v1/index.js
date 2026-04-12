@@ -13,10 +13,10 @@ const allRouters = [
         path:"/auth",
         router:authRouter
     },
-    {
-        path:"/chats",
-        router:chatRoutes
-    },
+    // {
+    //     path:"/chats",
+    //     router:chatRoutes
+    // },
     {
         path:"/messages",
         router:messageRoutes
